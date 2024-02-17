@@ -5,32 +5,32 @@ CREATE TABLE theater (
 );
 
 
-CREATE TABLE show_list (
+CREATE TABLE shows (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     show_name VARCHAR(256) NOT NULL,
     director VARCHAR(256),
-    reserve_start DATE NOT NULL,
+    reserve_start_date DATE NOT NULL,
+    user_id BIGINT NOT NULL,
     threater_id BIGINT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES melody_user(id),
     FOREIGN KEY (threater_id) REFERENCES theater(id)
 );
-
-
 
 CREATE TABLE show_schedule (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     show_id BIGINT NOT NULL,
-    schedule_date DATE NOT NULL,
-    schedule_time TIME NOT NULL,
-    FOREIGN KEY (show_id) REFERENCES show_list(id)
+    theater_reserve_id bigint NOT NULL,
+    show_date DATE NOT NULL,
+    FOREIGN KEY (show_id) REFERENCES shows(id),
+    FOREIGN KEY (theater_reserve_id) REFERENCES theater_reserve(id)
 );
 
-
-CREATE TABLE seat_grade (
+CREATE TABLE theater_reserve (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    show_id BIGINT NOT NULL,
+    theater_room_id BIGINT NOT NULL,
     grade varchar(256) NOT NULL,
     price int NOT NULL,
-    FOREIGN KEY (show_id) REFERENCES show_list(id)
+    FOREIGN KEY (theater_room_id) REFERENCES theater_room(id)
 );
 
 CREATE TABLE theater_room (
@@ -41,25 +41,22 @@ CREATE TABLE theater_room (
     FOREIGN KEY (theater_id) REFERENCES theater(id)
 );
 
-CREATE TABLE theater_schedule (
+CREATE TABLE seat (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     theater_room_id BIGINT NOT NULL,
-    name varchar(256) NOT NULL,
-    schedule_date DATE NOT NULL,
-    schedule_time TIME NOT NULL,
+    seat_floor int NOT NULL,
+    seat_row int NOT NULL,
+    seat_number int NOT NULL,
 
     FOREIGN KEY (theater_room_id) REFERENCES theater_room(id)
 );
 
-CREATE TABLE seat (
+CREATE TABLE show_seat (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    theater_room_id BIGINT NOT NULL,
-    seat_grade_id BIGINT NOT NULL,
-    seat_floor int NOT NULL,
-    seat_row int NOT NULL,
-    seat_number int NOT NULL,
+    show_schedule_id BIGINT NOT NULL,
+    seat_id BIGINT NOT NULL,
     reserve_status char(1) NOT NULL default 'N',
 
-    FOREIGN KEY (theater_room_id) REFERENCES theater_room(id),
-    FOREIGN KEY (seat_grade_id) REFERENCES seat_grade(id)
+    FOREIGN KEY (show_schedule_id) REFERENCES show_schedule(id),
+    FOREIGN KEY (seat_id) REFERENCES seat(id)
 );
