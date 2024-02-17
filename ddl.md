@@ -1,4 +1,17 @@
 ```
+CREATE TABLE melody_user (
+  id bigint AUTO_INCREMENT PRIMARY KEY,
+  login_id varchar(50) NOT NULL,
+  username varchar(50) NOT NULL,
+  user_password varchar(256) DEFAULT NULL,
+  nickname varchar(50) NOT NULL,
+  email varchar(256) NOT NULL,
+  birth_date date NOT NULL,
+  join_date date NOT NULL,
+  membership_level int NOT NULL
+)
+```
+```
 CREATE TABLE theater (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     name varchar(256) NOT NULL,
