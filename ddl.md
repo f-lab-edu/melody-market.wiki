@@ -74,7 +74,6 @@ CREATE TABLE show_seat (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     show_schedule_id BIGINT NOT NULL,
     seat_id BIGINT NOT NULL,
-    reserve_status char(1) NOT NULL default 'N',
 
     FOREIGN KEY (show_schedule_id) REFERENCES show_schedule(id),
     FOREIGN KEY (seat_id) REFERENCES seat(id)
