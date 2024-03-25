@@ -14,8 +14,10 @@ CREATE TABLE melody_user (
 ```
 CREATE TABLE theater (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
     name varchar(256) NOT NULL,
-    location varchar(1024) NOT NULL
+    location varchar(1024) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES melody_user(id)
 );
 ```
 ```
